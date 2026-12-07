@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node / Frontend
+node_modules/
+frontend/build/
+npm-debug.log*
+
+# Secrets & Runtime Data
+.env
+backend/.env
+frontend/.env
+logs/
+**/logs/
+backend/eval/reports/*.md
+!backend/eval/reports/eval_report_20260718_173026.md
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,45 @@
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - copilot-net
+
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "5001:5001"
+    env_file:
+      - ./backend/.env
+    environment:
+      - local_mode=0
+      - mongo_host=mongo
+      - mongo_port=27017
+      - CORS_ORIGINS=http://localhost:3000
+    depends_on:
+      - mongo
+    networks:
+      - copilot-net
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        REACT_APP_API_BASE_URL: http://localhost:5001
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - copilot-net
+
+volumes:
+  mongo_data:
+
+networks:
+  copilot-net:
+    driver: bridge
